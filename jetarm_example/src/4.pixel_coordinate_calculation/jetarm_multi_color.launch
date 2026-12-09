@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<launch>
+    <arg name="camera_type" default="$(optenv CAMERA_TYPE USB_CAM)"/>
+    <arg name="source_image_topic" if="$(eval camera_type=='USB_CAM')" default="/usb_cam/image_rect_color"/>
+    <arg name="source_image_topic" if="$(eval camera_type=='GEMINI')" default="/rgbd_cam/color/image_rect_color"/>
+    <arg name="min_area" default="500"/>
+    <arg name="show" default="true"/>
+
+    <include file="$(find jetarm_peripherals)/launch/camera.launch"/>
+    <node pkg="jetarm_example" type="jetarm_multi_color.py" name="jetarm_multi_color" output="screen">
+        <param name="source_image_topic" value="$(arg source_image_topic)"/>
+        <param name="min_area" value="$(arg min_area)"/>
+        <param name="show" value="$(arg show)"/>
+    </node>
+</launch>

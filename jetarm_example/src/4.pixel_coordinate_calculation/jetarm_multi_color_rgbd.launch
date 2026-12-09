@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<launch>
+    <arg name="min_area" default="500"/>
+    <arg name="show" default="true"/>
+    <arg name="move_to_initial" default="true"/>
+    <arg name="initial_duration_ms" default="2500"/>
+    <include file="$(find jetarm_bringup)/launch/base.launch"/>
+    <node pkg="jetarm_example" type="jetarm_multi_color_rgbd.py"
+          name="jetarm_multi_color_rgbd" output="screen">
+        <param name="color_topic" value="/rgbd_cam/color/image_raw"/>
+        <param name="depth_topic" value="/rgbd_cam/depth/image_raw"/>
+        <param name="depth_info_topic" value="/rgbd_cam/depth/camera_info"/>
+        <param name="min_area" value="$(arg min_area)"/>
+        <param name="show" value="$(arg show)"/>
+        <param name="move_to_initial" value="$(arg move_to_initial)"/>
+        <param name="initial_duration_ms" value="$(arg initial_duration_ms)"/>
+    </node>
+</launch>
